@@ -1,0 +1,180 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model BaseConhecimentoSimpliss.Models.Knowledge
+
+@{
+    ViewData["Title"] = "Editar Conhecimento";
+
+    var attachments = ViewBag.Attachment as List<Attachment> ?? new List<Attachment>();
+}
+
+<div class="min-h-screen w-full">
+    <div class="mx-auto">
+
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h1 class="text-xl font-medium text-slate-800">Editar Conhecimento</h1>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
+            <form class="flex flex-col space-y-5" asp-controller="Knowledge" asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div class="flex flex-col space-y-1.5">
+                        <label class="text-xs font-medium text-slate-600" asp-for="IdCategory">Categoria</label>
+                        <select class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                                asp-for="IdCategory"
+                                asp-items="ViewBag.Categories">
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+                        <span class="text-xs font-medium text-red-500" asp-validation-for="IdCategory"></span>
+                    </div>
+
+                    <div class="flex flex-col space-y-1.5">
+                        <label class="text-xs font-medium text-slate-600" asp-for="RelatedSystem">Sistema relacionado</label>
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="RelatedSystem" />
+                        <span class="text-xs font-medium text-red-500" asp-validation-for="RelatedSystem"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="Title">Título</label>
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Title" />
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Title"></span>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="ProblemDescription">Descrição do problema</label>
+                    <textarea class="min-h-[100px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                              asp-for="ProblemDescription"></textarea>
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="ProblemDescription"></span>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="Answer">Resposta</label>
+                    <textarea class="min-h-[120px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                              asp-for="Answer"></textarea>
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Answer"></span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div class="flex flex-col space-y-1.5">
+                        <label class="text-xs font-medium text-slate-600" asp-for="Procedure">Procedimento</label>
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="Procedure" />
+                        <span class="text-xs font-medium text-red-500" asp-validation-for="Procedure"></span>
+                    </div>
+
+                    <div class="flex flex-col space-y-1.5">
+                        <label class="text-xs font-medium text-slate-600" asp-for="Route">Rota</label>
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="Route" />
+                        <span class="text-xs font-medium text-red-500" asp-validation-for="Route"></span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="KeyWords">Palavras-chave</label>
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="KeyWords"
+                           placeholder="Ex.: declaracao, periodo, consulta" />
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Route"></span>
+                </div>
+
+                <div class="flex flex-col space-y-2 border-t border-slate-100 pt-5">
+                    <h4 class="text-xs font-medium text-slate-600">Anexos cadastrados</h4>
+
+                    @if (attachments.Count == 0)
+                    {
+                        <p class="rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-slate-500">
+                            Nenhum anexo vinculado a este conhecimento.
+                        </p>
+                    }
+                    else
+                    {
+                        <ul class="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white">
+                            @foreach (var attachment in attachments)
+                            {
+                                <li class="flex flex-col justify-between gap-2 px-4 py-2.5 text-sm sm:flex-row sm:items-center">
+                                    <a href="@attachment.FilePath"
+                                       target="_blank"
+                                       class="truncate font-medium text-blue-500 transition hover:text-blue-700">
+                                        @attachment.Name
+                                    </a>
+
+                                    <div class="flex shrink-0 items-center gap-4 text-xs">
+                                        <a href="@attachment.FilePath"
+                                           download="@attachment.Name"
+                                           class="font-medium text-slate-600 transition hover:text-slate-900">
+                                            Baixar
+                                        </a>
+
+                                        <label class="inline-flex cursor-pointer items-center gap-1.5 font-medium text-rose-600 hover:text-rose-700">
+                                            <input type="checkbox"
+                                                   value="@attachment.Id"
+                                                   class="size-4 rounded border-slate-300 text-blue-500 focus:ring-blue-500" />
+                                            <span>Remover</span>
+                                        </label>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" for="novosAnexos">Adicionar novos attachments</label>
+                    <input class="block w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-blue-500/10 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-500 hover:file:bg-blue-500/20"
+                           type="file"
+                           id="novosAnexos"
+                           name="novosAnexos"
+                           multiple />
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
+                    <a asp-action="Index"
+                       class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                        Cancelar
+                    </a>
+
+                    @if (Model.IsActive)
+                    {
+                        <button type="submit"
+                                formaction="@Url.Action("Deactivate", new { id = Model.Id })"
+                                formmethod="post"
+                                class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
+                            Desativar
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="submit"
+                                formaction="@Url.Action("Active", new { id = Model.Id })"
+                                formmethod="post"
+                                class="rounded-lg bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
+                            Ativar
+                        </button>
+                    }
+
+                    <button type="submit"
+                            formaction="@Url.Action("Delete", new { id = Model.Id })"
+                            formmethod="post"
+                            class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
+                        Excluir
+                    </button>
+
+                    <button type="submit"
+                            class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600">
+                        Salvar alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

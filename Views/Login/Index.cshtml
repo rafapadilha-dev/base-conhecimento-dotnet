@@ -1,0 +1,36 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model BaseConhecimentoSimpliss.Models.User
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="flex h-screen w-full items-center justify-center">
+    <div class="w-full max-w-xs rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <h1 class="mb-6 text-center text-xl font-medium text-slate-800">Login</h1>
+
+        <form class="flex flex-col space-y-4" asp-action="Index" method="post">
+            <div class="flex flex-col space-y-1">
+                <label class="text-xs font-medium text-slate-600" asp-for="Cpf">CPF</label>
+                <input placeholder="000.000.000-00" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:outline-none" 
+                       asp-for="Cpf" />
+            </div>
+
+            <div class="flex flex-col space-y-1">
+                <label class="text-xs font-medium text-slate-600" asp-for="Password">Senha</label>
+                <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:outline-none"
+                       asp-for="Password" 
+                       type="password" />
+            </div>
+
+            <span class="text-xs font-medium text-red-500">@Html.ValidationMessage("error")</span>
+
+            <button class="mt-2 cursor-pointer rounded-lg bg-blue-500 py-2 text-sm font-medium text-white transition hover:bg-blue-600" 
+                    type="submit">
+                Entrar
+            </button>
+        </form>
+    </div>
+</div>

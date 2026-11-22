@@ -1,0 +1,45 @@
+﻿@using System.Security.Claims
+
+@{
+    var userName = User.FindFirst(ClaimTypes.Name)?.Value;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BaseConhecimentoSimpliss</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BaseConhecimentoSimpliss.styles.css" asp-append-version="true" />
+</head>
+<body class="h-screen">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="mb-4 shadow-md">
+            <header class="mx-auto flex max-w-7xl items-center justify-between gap-8 py-4">
+                <h1 class="text-2xl font-medium text-slate-800">Base de Conhecimento</h1>
+                <nav class="flex gap-2.5">
+                    <a class="hover:underline" asp-area="" asp-controller="Knowledge" asp-action="Index">Conhecimentos</a>
+                    <a class="hover:underline" asp-area="" asp-controller="Categories" asp-action="Index">Categorias</a>
+                    <a class="hover:underline" asp-area="" asp-controller="Users" asp-action="Index">Usuarios</a>
+                </nav>
+                <div>
+                    <p class="font-medium text-slate-600">@userName</p>
+                    <form asp-controller="Login" asp-action="Logout" method="post">
+                        <button type="submit" class="cursor-pointer hover:underline">Sair</button>
+                    </form>
+                </div>
+            </header>
+        </div>
+    }
+
+    <main class="mx-auto size-full max-w-7xl">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

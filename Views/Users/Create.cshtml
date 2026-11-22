@@ -1,0 +1,56 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model BaseConhecimentoSimpliss.Models.User
+
+@{
+    ViewData["Title"] = "Criar Usuário";
+}
+
+<div class="min-h-screen w-full">
+    <div class="mx-auto">
+
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-xl font-medium text-slate-800">Cadastrar Usuario</h1>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
+            <form class="flex flex-col space-y-5" asp-controller="Users" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="Name">Nome</label>
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Name" />
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Name"></span>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="Cpf">CPF</label>
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Cpf" />
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Cpf"></span>
+                </div>
+
+                <div class="flex flex-col space-y-1.5">
+                    <label class="text-xs font-medium text-slate-600" asp-for="Password">Senha</label>
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           type="password" asp-for="Password" />
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="Password"></span>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
+                    <a asp-action="Index"
+                       class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
+                        Cancelar
+                    </a>
+                    <button class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
+                            type="submit">
+                        Cadastrar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>

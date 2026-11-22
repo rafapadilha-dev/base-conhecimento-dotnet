@@ -1,0 +1,101 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Lista de Conhecimentos";
+
+    string selectedField = ViewBag.field as string ?? "Todos";
+    string selectedStatus = ViewBag.Status as string ?? "Todos";
+}
+
+<div class="min-h-screen w-full">
+    <div class="mx-auto">
+
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h1 class="text-xl font-medium text-slate-800">Lista de Conhecimentos</h1>
+            <a asp-action="Create"
+               class="inline-flex items-center justify-center rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600">
+                Cadastrar Conhecimento
+            </a>
+        </div>
+
+        <form asp-controller="Knowledge" asp-action="Index" method="get">
+            <div class="mb-4">
+                <select name="field" value="@ViewBag.Field" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    <option value="Todos" selected="@(selectedField == "Todos")">Todos</option>
+                    <option value="Titulo" selected="@(selectedField == "Titulo")">Título</option>
+                    <option value="PalavrasChave" selected="@(selectedField == "PalavrasChave")">Palavras-Chave</option>
+                    <option value="Categoria" selected="@(selectedField == "Categoria")">Categoria</option>
+                    <option value="Sistema" selected="@(selectedField == "Sistema")">Sistema</option>
+                </select>
+                <select name="status" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900">
+                    <option value="Ativos" selected="@(selectedStatus == "Ativos")">Ativos</option>
+                    <option value="Inativos" selected="@(selectedStatus == "Inativos")">Inativos</option>
+                    <option value="Todos" selected="@(selectedStatus == "Todos")">Todos</option>
+                </select>
+                <input name="term" value="@ViewBag.Term" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none" />
+                <button class="cursor-pointer rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
+                        type="submit">
+                    Pesquisar
+                </button>
+            </div>
+        </form>
+
+        <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-left text-sm">
+                    <thead class="border-b border-slate-200 bg-slate-50/75 text-xs font-medium tracking-wider text-slate-500 uppercase">
+                        <tr>
+                            <th class="px-6 py-3.5">Id</th>
+                            <th class="px-6 py-3.5">Título</th>
+                            <th class="px-6 py-3.5">Sistema Relacionado</th>
+                            <th class="px-6 py-3.5">Categoria</th>
+                            <th class="px-6 py-3.5">Palavras-Chave</th>
+                            <th class="px-6 py-3.5">Data de Criação</th>
+                            <th class="px-6 py-3.5">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        @foreach (var item in Model)
+                        {
+                            <tr class="transition hover:bg-slate-50/80">
+                                <td class="px-6 py-4 font-medium whitespace-nowrap text-slate-900">
+                                    @item.Id
+                                </td>
+                                <td class="px-6 py-4 font-medium text-slate-800">
+                                    @item.Title
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span class="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                                        @item.RelatedSystem
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">
+                                    @item.Category.Name
+                                </td>
+                                <td class="px-6 py-4 text-slate-500">
+                                    @item.KeyWords
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">
+                                    @item.RegistrationDate.ToString("dd/MM/yyyy")
+                                </td>
+                                <td class="flex gap-4 px-6 py-4 text-right whitespace-nowrap">
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="font-medium text-blue-500 hover:text-blue-700">
+                                        Detalhes
+                                    </a>
+                                    <a asp-action="Read"
+                                       asp-route-id="@item.Id"
+                                       class="font-medium text-blue-500 hover:text-blue-700">
+                                        Visualizar
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
