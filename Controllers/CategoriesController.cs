@@ -79,7 +79,7 @@ namespace BaseConhecimentoSimpliss.Controllers
 
                 return RedirectToAction("Index");
             }
-            catch (DbUpdateException e)
+            catch (DbUpdateException)
             {
                 var businessError = new BusinessErrorViewModel
                 {
