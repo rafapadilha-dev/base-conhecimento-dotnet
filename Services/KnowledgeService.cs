@@ -19,9 +19,9 @@ namespace BaseConhecimentoSimpliss.Services
             _env = env;
         }
 
-        public async Task Add(Knowledge knowledge, int isUser, IEnumerable<IFormFile>? attachments)
+        public async Task Add(Knowledge knowledge, int idUser, IEnumerable<IFormFile>? attachments)
         {
-            knowledge.IdUser = isUser;
+            knowledge.IdUser = idUser;
 
             await _knowledgeRepository.Add(knowledge);
 
