@@ -572,9 +572,6 @@
     width: 100%;
     height: 100%;
   }
-  .h-6 {
-    height: calc(var(--spacing) * 6);
-  }
   .h-25 {
     height: calc(var(--spacing) * 25);
   }
@@ -906,9 +903,6 @@
   .bg-red-500 {
     background-color: var(--color-red-500);
   }
-  .bg-slate-50 {
-    background-color: var(--color-slate-50);
-  }
   .bg-slate-50\/50 {
     background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1180,6 +1174,9 @@
   }
   .text-blue-500 {
     color: var(--color-blue-500);
+  }
+  .text-green-500 {
+    color: var(--color-green-500);
   }
   .text-red-500 {
     color: var(--color-red-500);

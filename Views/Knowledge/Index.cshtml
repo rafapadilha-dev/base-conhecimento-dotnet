@@ -52,6 +52,7 @@
                             <th class="px-6 py-3.5">Categoria</th>
                             <th class="px-6 py-3.5">Palavras-Chave</th>
                             <th class="px-6 py-3.5">Data de Criação</th>
+                            <th class="px-6 py-3.5">Status</th>
                             <th class="px-6 py-3.5">Ações</th>
                         </tr>
                     </thead>
@@ -79,6 +80,19 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-slate-500">
                                     @item.RegistrationDate.ToString("dd/MM/yyyy")
                                 </td>
+
+                                @if (@item.IsActive)
+                                {
+                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
+                                        <span class="p-2 text-green-500">Ativo</span>
+                                    </td>
+                                } else
+                                {
+                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
+                                        <span class="p-2 text-red-500">Inativo</span>
+                                    </td>
+                                }
+
                                 <td class="flex gap-4 px-6 py-4 text-right whitespace-nowrap">
                                     <a asp-action="Details"
                                        asp-route-id="@item.Id"

@@ -24,6 +24,7 @@
                             <th class="px-6 py-3.5">Id</th>
                             <th class="px-6 py-3.5">Nome</th>
                             <th class="px-6 py-3.5">Cpf</th>
+                            <th class="px-6 py-3.5">Status</th>
                             <th class="px-6 py-3.5">Ações</th>
                         </tr>
                     </thead>
@@ -40,6 +41,20 @@
                                 <td class="px-6 py-4 font-medium text-slate-800">
                                     @item.Cpf
                                 </td>
+
+                                @if (@item.IsActive)
+                                {
+                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
+                                        <span class="p-2 text-green-500">Ativo</span>
+                                    </td>
+                                }
+                                else
+                                {
+                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
+                                        <span class="p-2 text-red-500">Inativo</span>
+                                    </td>
+                                }
+
                                 <td class="flex gap-4 px-6 py-4 text-right whitespace-nowrap">
                                     <a asp-action="Details" asp-route-id="@item.Id" class="font-medium text-blue-500 hover:text-blue-700">
                                         Detalhes
