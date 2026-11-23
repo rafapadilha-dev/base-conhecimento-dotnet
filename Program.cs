@@ -33,7 +33,7 @@ builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IKnowledgeRepository, KnowledgeRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
-builder.Services.AddScoped<IConhecimentoService, ConhecimentoService>();
+builder.Services.AddScoped<IKnowledgeService, KnowledgeService>();
 
 var app = builder.Build();
 

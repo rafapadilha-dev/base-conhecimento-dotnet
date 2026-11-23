@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BaseConhecimentoSimpliss.Services
 {
-    public class ConhecimentoService : IConhecimentoService
+    public class KnowledgeService : IKnowledgeService
     {
         private readonly IKnowledgeRepository _knowledgeRepository;
         private readonly AppDbContext _context;
         private readonly IWebHostEnvironment _env;
 
-        public ConhecimentoService(IKnowledgeRepository knowledgeRepository, AppDbContext context, IWebHostEnvironment env)
+        public KnowledgeService(IKnowledgeRepository knowledgeRepository, AppDbContext context, IWebHostEnvironment env)
         {
             _knowledgeRepository = knowledgeRepository;
             _context = context;
@@ -69,7 +69,7 @@ namespace BaseConhecimentoSimpliss.Services
             return Path.Combine(_env.WebRootPath ?? "wwwroot", "uploads", "conhecimentos");
         }
 
-        // Desenvolvido com auxilio de IA
+
         private async Task RemoveAttachmentsAsync(int knowledgeId, List<int> attachmentIdsToRemove)
         {
             var attachmentsToRemove = await _context.Attachments
@@ -96,7 +96,7 @@ namespace BaseConhecimentoSimpliss.Services
             }
         }
 
-        // Desenvolvido com auxilio de IA
+
         private async Task SaveAttachmentsAsync(int knowledgeId, IEnumerable<IFormFile> attachments)
         {
             var folder = GetAttachmentsFolder();

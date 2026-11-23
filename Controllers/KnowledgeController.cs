@@ -13,10 +13,10 @@ namespace BaseConhecimentoSimpliss.Controllers
         private readonly AppDbContext _context;
         private readonly ICategoryRepository _categoryRepository;
         private readonly IKnowledgeRepository _knowledgeRepository;
-        private readonly IConhecimentoService _knowledgeService;
+        private readonly IKnowledgeService _knowledgeService;
 
         public KnowledgeController(AppDbContext context, ICategoryRepository categoryRepository,
-            IKnowledgeRepository knowledgeRepository, IConhecimentoService knowledgeService)
+            IKnowledgeRepository knowledgeRepository, IKnowledgeService knowledgeService)
         {
             _context = context;
             _categoryRepository = categoryRepository;
