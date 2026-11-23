@@ -1,5 +1,4 @@
-﻿using BaseConhecimentoSimpliss.Data;
-using BaseConhecimentoSimpliss.Models;
+﻿using BaseConhecimentoSimpliss.Models;
 using BaseConhecimentoSimpliss.Repositories.Interfaces;
 using BaseConhecimentoSimpliss.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -10,15 +9,13 @@ namespace BaseConhecimentoSimpliss.Controllers
 {
     public class KnowledgeController : Controller
     {
-        private readonly AppDbContext _context;
         private readonly ICategoryRepository _categoryRepository;
         private readonly IKnowledgeRepository _knowledgeRepository;
         private readonly IKnowledgeService _knowledgeService;
 
-        public KnowledgeController(AppDbContext context, ICategoryRepository categoryRepository,
+        public KnowledgeController(ICategoryRepository categoryRepository,
             IKnowledgeRepository knowledgeRepository, IKnowledgeService knowledgeService)
         {
-            _context = context;
             _categoryRepository = categoryRepository;
             _knowledgeRepository = knowledgeRepository;
             _knowledgeService = knowledgeService;
@@ -65,9 +62,7 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return NotFound();
             }
 
-            var categories = await _categoryRepository.FindAllAsync();
-
-            ViewBag.Categories = new SelectList(categories, "Id", "Name", knowledge.IdCategory);
+            await LoadCategoriesAsync(knowledge.Id);
 
             ViewBag.Attachment = await _knowledgeRepository.FindAttachmentByKnowledge(id);
 
@@ -110,7 +105,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         {
             if (!ModelState.IsValid)
             {
-                await LoadCategoriesAsync(knowledge.Id);
+                await LoadCategoriesAsync(knowledge.IdCategory);
                 return View(knowledge);
             }
 
@@ -172,6 +167,7 @@ namespace BaseConhecimentoSimpliss.Controllers
 
             return RedirectToAction("Index");
         }
+
 
         private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {
