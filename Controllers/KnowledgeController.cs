@@ -77,7 +77,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         // GET : Conhecimentos/Create
         public async Task<IActionResult> Create()
         {
-            await CarregarCategoriasAsync();
+            await LoadCategoriesAsync();
 
             return View();
         }
@@ -88,7 +88,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         {
             if (!ModelState.IsValid)
             {
-                await CarregarCategoriasAsync();
+                await LoadCategoriesAsync();
                 return View(knowledge);
             }
 
@@ -110,7 +110,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         {
             if (!ModelState.IsValid)
             {
-                await CarregarCategoriasAsync(knowledge.Id);
+                await LoadCategoriesAsync(knowledge.Id);
                 return View(knowledge);
             }
 
@@ -173,7 +173,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             return RedirectToAction("Index");
         }
 
-        private async Task CarregarCategoriasAsync(int? selectedCategoryId = null)
+        private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {
             var categories = await _categoryRepository.FindAllAsync();
             ViewBag.Categories = new SelectList(categories, "Id", "Name", selectedCategoryId);
