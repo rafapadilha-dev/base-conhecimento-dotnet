@@ -82,7 +82,7 @@
                     <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                            asp-for="KeyWords"
                            placeholder="Ex.: declaracao, periodo, consulta" />
-                    <span class="text-xs font-medium text-red-500" asp-validation-for="Route"></span>
+                    <span class="text-xs font-medium text-red-500" asp-validation-for="KeyWords"></span>
                 </div>
 
                 <div class="flex flex-col space-y-2 border-t border-slate-100 pt-5">
@@ -100,14 +100,10 @@
                             @foreach (var attachment in attachments)
                             {
                                 <li class="flex flex-col justify-between gap-2 px-4 py-2.5 text-sm sm:flex-row sm:items-center">
-                                    <a href="@attachment.FilePath"
-                                       target="_blank"
-                                       class="truncate font-medium text-blue-500 transition hover:text-blue-700">
-                                        @attachment.Name
-                                    </a>
+                                    <p>@attachment.Name</p>
 
                                     <div class="flex shrink-0 items-center gap-4 text-xs">
-                                        <a href="@attachment.FilePath"
+                                        <a href="@attachment.Base64Data"
                                            download="@attachment.Name"
                                            class="font-medium text-slate-600 transition hover:text-slate-900">
                                             Baixar
@@ -115,8 +111,8 @@
 
                                         <label class="inline-flex cursor-pointer items-center gap-1.5 font-medium text-rose-600 hover:text-rose-700">
                                             <input type="checkbox"
-                                                   id="attachmentsToRemove"
-                                                   name="attachmentsToRemove"
+                                                   id="attachmentsIdToRemove"
+                                                   name="attachmentsIdToRemove"
                                                    value="@attachment.Id"
                                                    class="size-4 rounded border-slate-300 text-blue-500 focus:ring-blue-500" />
                                             <span>Remover</span>

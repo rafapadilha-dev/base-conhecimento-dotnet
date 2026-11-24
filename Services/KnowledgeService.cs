@@ -10,118 +10,95 @@ namespace BaseConhecimentoSimpliss.Services
     {
         private readonly IKnowledgeRepository _knowledgeRepository;
         private readonly AppDbContext _context;
-        private readonly IWebHostEnvironment _env;
 
         public KnowledgeService(IKnowledgeRepository knowledgeRepository, AppDbContext context, IWebHostEnvironment env)
         {
             _knowledgeRepository = knowledgeRepository;
             _context = context;
-            _env = env;
         }
 
-        public async Task Add(Knowledge knowledge, int idUser, IEnumerable<IFormFile>? attachments)
+        public async Task Add(Knowledge knowledge, int idUser, List<IFormFile>? attachments)
         {
             knowledge.IdUser = idUser;
 
             await _knowledgeRepository.Add(knowledge);
 
-            if (attachments != null && attachments.Any(a => a.Length > 0))
+            if (attachments == null)
             {
-                await SaveAttachmentsAsync(knowledge.Id, attachments);
+                return;
+            }
+
+            foreach (var file in attachments)
+            {
+                using var ms = new MemoryStream();
+                await file.CopyToAsync(ms);
+                var base64Data = $"data:{file.ContentType};base64,{Convert.ToBase64String(ms.ToArray())}";
+
+                await _context.AddAsync(new Attachment
+                {
+                    IdKnowledge = knowledge.Id,
+                    Name = file.FileName,
+                    Base64Data = base64Data
+                });
 
                 await _context.SaveChangesAsync();
             }
         }
 
-        public async Task<bool> Edit(Knowledge conhecimento, List<int>? attachmentsToRemove, List<IFormFile>? attachmentsToAdd)
+        public async Task<bool> Edit(Knowledge knowledge, List<IFormFile>? attachmentsToAdd, List<int>? attachmentsIdToRemove)
         {
-            var knowledgeDatabase = await _knowledgeRepository.FindByIdAsync(conhecimento.Id);
+            var knowledgeDatabase = await _knowledgeRepository.FindByIdAsync(knowledge.Id);
 
             if (knowledgeDatabase == null)
                 return false;
 
-            knowledgeDatabase.IdCategory = conhecimento.IdCategory;
-            knowledgeDatabase.Title = conhecimento.Title;
-            knowledgeDatabase.ProblemDescription = conhecimento.ProblemDescription;
-            knowledgeDatabase.KeyWords = conhecimento.KeyWords;
-            knowledgeDatabase.Answer = conhecimento.Answer;
-            knowledgeDatabase.RelatedSystem = conhecimento.RelatedSystem;
-            knowledgeDatabase.Procedure = conhecimento.Procedure;
-            knowledgeDatabase.Route = conhecimento.Route;
-
-            if (attachmentsToRemove != null && attachmentsToRemove.Any())
-            {
-                await RemoveAttachmentsAsync(knowledgeDatabase.Id, attachmentsToRemove);
-            }
-
-            if (attachmentsToAdd != null && attachmentsToAdd.Any(a => a.Length > 0))
-            {
-                await SaveAttachmentsAsync(knowledgeDatabase.Id, attachmentsToAdd);
-            }
+            knowledgeDatabase.IdCategory = knowledge.IdCategory;
+            knowledgeDatabase.Title = knowledge.Title;
+            knowledgeDatabase.ProblemDescription = knowledge.ProblemDescription;
+            knowledgeDatabase.KeyWords = knowledge.KeyWords;
+            knowledgeDatabase.Answer = knowledge.Answer;
+            knowledgeDatabase.RelatedSystem = knowledge.RelatedSystem;
+            knowledgeDatabase.Procedure = knowledge.Procedure;
+            knowledgeDatabase.Route = knowledge.Route;
 
             await _context.SaveChangesAsync();
 
-            return true;
-        }
-
-        private string GetAttachmentsFolder()
-        {
-            return Path.Combine(_env.WebRootPath ?? "wwwroot", "uploads", "conhecimentos");
-        }
-
-
-        private async Task RemoveAttachmentsAsync(int knowledgeId, List<int> attachmentIdsToRemove)
-        {
-            var attachmentsToRemove = await _context.Attachments
-                .Where(a => a.IdKnowledge == knowledgeId && attachmentIdsToRemove.Contains(a.Id))
-                .ToListAsync();
-
-            var folder = GetAttachmentsFolder();
-
-            foreach (var attachment in attachmentsToRemove)
+            if (attachmentsToAdd != null)
             {
-                var physicalFileName = Path.GetFileName(attachment.FilePath);
-
-                if (!string.IsNullOrEmpty(physicalFileName))
+                foreach (var file in attachmentsToAdd)
                 {
-                    var physicalPath = Path.Combine(folder, physicalFileName);
+                    using var ms = new MemoryStream();
+                    await file.CopyToAsync(ms);
+                    var base64Data = $"data:{file.ContentType};base64,{Convert.ToBase64String(ms.ToArray())}";
 
-                    if (File.Exists(physicalPath))
+                    await _context.AddAsync(new Attachment
                     {
-                        File.Delete(physicalPath);
+                        IdKnowledge = knowledge.Id,
+                        Name = file.FileName,
+                        Base64Data = base64Data
+                    });
+
+                    await _context.SaveChangesAsync();
+                }
+            }
+
+            if (attachmentsIdToRemove != null)
+            {
+                foreach (var attachmentId in attachmentsIdToRemove)
+                {
+                    var attachment = await _context.Attachments
+                        .FirstOrDefaultAsync(a => a.Id == attachmentId && a.IdKnowledge == knowledge.Id);
+
+                    if (attachment != null)
+                    {
+                        _context.Attachments.Remove(attachment);
                     }
                 }
 
-                _context.Attachments.Remove(attachment);
+                await _context.SaveChangesAsync();
             }
-        }
 
-
-        private async Task SaveAttachmentsAsync(int knowledgeId, IEnumerable<IFormFile> attachments)
-        {
-            var folder = GetAttachmentsFolder();
-
-            Directory.CreateDirectory(folder);
-
-            foreach (var file in attachments)
-            {
-                if (file.Length == 0) continue;
-
-                var generatedName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-                var relativePath = $"/uploads/conhecimentos/{generatedName}";
-
-                await using var stream = File.Create(Path.Combine(folder, generatedName));
-                await file.CopyToAsync(stream);
-
-                var originalName = Path.GetFileName(file.FileName);
-
-                await _context.Attachments.AddAsync(new Attachment
-                {
-                    IdKnowledge = knowledgeId,
-                    Name = originalName,
-                    FilePath = relativePath
-                });
-            }
+            return true;
         }
     }
 }

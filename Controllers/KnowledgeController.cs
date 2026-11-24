@@ -21,7 +21,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             _knowledgeService = knowledgeService;
         }
 
-        // GET : Conhecimentos
+        // GET : Knowledge
         public async Task<IActionResult> Index(string field = "Todos", string status = "Todos", string? term = null)
         {
             var knowledge = await _knowledgeRepository.FindAllAsync(field, status, term);
@@ -33,7 +33,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             return View(knowledge);
         }
 
-        // GET : Conhecimentos/Read/{id}
+        // GET : Knowledge/Read/{id}
         public async Task<IActionResult> Read(int id)
         {
             var knowledge = await _knowledgeRepository.FindByIdAsync(id);
@@ -52,7 +52,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             return View(knowledge);
         }
 
-        // GET : Conhecimentos/Details/{id}
+        // GET : Knowledge/Details/{id}
         public async Task<IActionResult> Details(int id)
         {
             var knowledge = await _knowledgeRepository.FindByIdAsync(id);
@@ -62,14 +62,14 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return NotFound();
             }
 
-            await LoadCategoriesAsync(knowledge.Id);
+            await LoadCategoriesAsync(knowledge.IdCategory);
 
             ViewBag.Attachment = await _knowledgeRepository.FindAttachmentByKnowledge(id);
 
             return View(knowledge);
         }
 
-        // GET : Conhecimentos/Create
+        // GET : Knowledge/Create
         public async Task<IActionResult> Create()
         {
             await LoadCategoriesAsync();
@@ -77,9 +77,9 @@ namespace BaseConhecimentoSimpliss.Controllers
             return View();
         }
 
-        // POST : Conhecimentos/Create
+        // POST : Knowledge/Create
         [HttpPost]
-        public async Task<IActionResult> Create(Knowledge knowledge, List<IFormFile>? anexos)
+        public async Task<IActionResult> Create(Knowledge knowledge, List<IFormFile>? attachments)
         {
             if (!ModelState.IsValid)
             {
@@ -94,32 +94,40 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return Challenge();
             }
 
-            await _knowledgeService.Add(knowledge, idResponsavel, anexos);
+            await _knowledgeService.Add(knowledge, idResponsavel, attachments);
 
             return RedirectToAction("Index");
         }
 
-        // POST : Conhecimentos/Edit
+        // POST : Knowledge/Edit
         [HttpPost]
-        public async Task<IActionResult> Edit(Knowledge knowledge, List<IFormFile>? attachmentsToAdd, List<int>? attachmentsToRemove)
+        public async Task<IActionResult> Edit(Knowledge knowledge, List<IFormFile>? attachmentsToAdd, List<int>? attachmentsIdToRemove)
         {
+            var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (int.TryParse(userIdClaim, out var userId))
+            {
+                knowledge.IdUser = userId;
+            }
+
             if (!ModelState.IsValid)
             {
                 await LoadCategoriesAsync(knowledge.IdCategory);
-                return View(knowledge);
+                ViewBag.Attachment = await _knowledgeRepository.FindAttachmentByKnowledge(knowledge.Id);
+                return View("Details", knowledge);
             }
 
-            var atualizado = await _knowledgeService.Edit(knowledge, attachmentsToRemove, attachmentsToAdd);
+            var atualizado = await _knowledgeService.Edit(knowledge, attachmentsToAdd, attachmentsIdToRemove);
 
             if (!atualizado)
             {
                 return NotFound();
             }
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Details", new { id = knowledge.Id });
         }
 
-        // POST : Conhecimentos/Desativar
+        // POST : Knowledge/Deactivate
         [HttpPost]
         public async Task<IActionResult> Deactivate(int id)
         {
@@ -137,7 +145,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             return RedirectToAction("Index");
         }
 
-        // POST : Conhecimentos/Ativar
+        // POST : Knowledge/Active
         [HttpPost]
         public async Task<IActionResult> Active(int id)
         {
@@ -155,7 +163,7 @@ namespace BaseConhecimentoSimpliss.Controllers
             return RedirectToAction("Index");
         }
 
-        // POST : Conhecimentos/Delete/{id}
+        // POST : Knowledge/Delete/{id}
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
@@ -175,6 +183,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {
             var categories = await _categoryRepository.FindAllAsync();
+
             ViewBag.Categories = new SelectList(categories, "Id", "Name", selectedCategoryId);
         }
     }

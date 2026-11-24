@@ -9,7 +9,7 @@ namespace BaseConhecimentoSimpliss.Models
         public int Id { get; set; }
 
         [Column("IdCategoria")]
-        [Required]
+        [Required(ErrorMessage = "Selecione uma categoria")]
         public int IdCategory { get; set; }
 
         [ForeignKey(nameof(IdCategory))]
@@ -34,7 +34,7 @@ namespace BaseConhecimentoSimpliss.Models
         [Column("PalavrasChave")]
         [Required(ErrorMessage = "O campo Palavras-chave é obrigatório")]
         [MaxLength(75, ErrorMessage = "Tamanho máximo de 75 caracteres")]
-        public string KeyWords { get; set; }
+        public string KeyWords { get; set; } = string.Empty;
 
         [Column("Resposta")]
         [Required(ErrorMessage = "O campo Resposta é obrigatório")]

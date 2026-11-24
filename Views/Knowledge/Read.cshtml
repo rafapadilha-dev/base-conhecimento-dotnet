@@ -127,13 +127,9 @@
                             @foreach (var attachment in attachments)
                             {
                                 <li class="flex flex-col justify-between gap-2 px-4 py-2.5 text-sm sm:flex-row sm:items-center">
-                                    <a href="@attachment.FilePath"
-                                       target="_blank"
-                                       class="truncate font-medium text-blue-500 transition hover:text-blue-700">
-                                        @attachment.Name
-                                    </a>
+                                    <p>@attachment.Name</p>
 
-                                    <a href="@attachment.FilePath"
+                                    <a href="@attachment.Base64Data"
                                        download="@attachment.Name"
                                        class="shrink-0 text-xs font-medium text-slate-600 transition hover:text-slate-900">
                                         Baixar

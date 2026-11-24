@@ -17,3 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+function limparInput() {
+    let anexosInput = document.getElementById('attachments');
+
+    if (anexosInput instanceof HTMLInputElement)
+        anexosInput.value = "";
+}

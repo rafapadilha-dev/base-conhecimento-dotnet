@@ -13,7 +13,7 @@ namespace BaseConhecimentoSimpliss.Models
         [Column("Nome")]
         public string Name { get; set; } = string.Empty;
 
-        [Column("Caminho")]
-        public string FilePath { get; set; } = string.Empty;
+        [Column("ConteudoBase64")]
+        public string Base64Data { get; set; } = string.Empty;
     }
 }
