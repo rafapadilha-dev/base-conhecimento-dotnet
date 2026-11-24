@@ -142,39 +142,43 @@
                         Cancelar
                     </a>
 
-                    @if (Model.IsActive)
-                    {
-                        <button type="submit"
-                                formaction="@Url.Action("Deactivate", new { id = Model.Id })"
-                                formmethod="post"
-                                class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
-                            Desativar
-                        </button>
-                    }
-                    else
-                    {
-                        <button type="submit"
-                                formaction="@Url.Action("Active", new { id = Model.Id })"
-                                formmethod="post"
-                                class="rounded-lg bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
-                            Ativar
-                        </button>
-                    }
-
-                    <button type="submit"
-                            formaction="@Url.Action("Delete", new { id = Model.Id })"
-                            formmethod="post"
-                            class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
-                        Excluir
-                    </button>
-
                     <button type="submit"
                             class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600">
                         Salvar alterações
                     </button>
                 </div>
             </form>
-        </div>
 
+            <div class="mt-4 flex flex-wrap items-center gap-3 justify-end">
+                @if (Model.IsActive)
+                {
+                    <form asp-controller="Knowledge" asp-action="Deactivate" method="post" asp-route-id="@Model.Id">
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
+                            Desativar
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-controller="Knowledge" asp-action="Active" method="post" asp-route-id="@Model.Id">
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                class="rounded-lg bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
+                            Ativar
+                        </button>
+                    </form>
+                }
+
+                <form asp-controller="Knowledge" asp-action="Delete" method="post" asp-route-id="@Model.Id">
+                    @Html.AntiForgeryToken()
+                    <button type="submit"
+                            class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
+                        Excluir
+                    </button>
+                </form>
+            </div>
+         </div>
     </div>
 </div>
