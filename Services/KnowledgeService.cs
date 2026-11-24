@@ -33,7 +33,7 @@ namespace BaseConhecimentoSimpliss.Services
             }
         }
 
-        public async Task<bool> Edit(Knowledge conhecimento, List<int>? removeAttachments, List<IFormFile>? newAttachments)
+        public async Task<bool> Edit(Knowledge conhecimento, List<int>? attachmentsToRemove, List<IFormFile>? attachmentsToAdd)
         {
             var knowledgeDatabase = await _knowledgeRepository.FindByIdAsync(conhecimento.Id);
 
@@ -49,14 +49,14 @@ namespace BaseConhecimentoSimpliss.Services
             knowledgeDatabase.Procedure = conhecimento.Procedure;
             knowledgeDatabase.Route = conhecimento.Route;
 
-            if (removeAttachments != null && removeAttachments.Any())
+            if (attachmentsToRemove != null && attachmentsToRemove.Any())
             {
-                await RemoveAttachmentsAsync(knowledgeDatabase.Id, removeAttachments);
+                await RemoveAttachmentsAsync(knowledgeDatabase.Id, attachmentsToRemove);
             }
 
-            if (newAttachments != null && newAttachments.Any(a => a.Length > 0))
+            if (attachmentsToAdd != null && attachmentsToAdd.Any(a => a.Length > 0))
             {
-                await SaveAttachmentsAsync(knowledgeDatabase.Id, newAttachments);
+                await SaveAttachmentsAsync(knowledgeDatabase.Id, attachmentsToAdd);
             }
 
             await _context.SaveChangesAsync();

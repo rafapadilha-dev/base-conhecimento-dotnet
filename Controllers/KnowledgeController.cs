@@ -101,7 +101,7 @@ namespace BaseConhecimentoSimpliss.Controllers
 
         // POST : Conhecimentos/Edit
         [HttpPost]
-        public async Task<IActionResult> Edit(Knowledge knowledge, List<IFormFile>? novosAnexos, List<int>? anexosRemover)
+        public async Task<IActionResult> Edit(Knowledge knowledge, List<IFormFile>? attachmentsToAdd, List<int>? attachmentsToRemove)
         {
             if (!ModelState.IsValid)
             {
@@ -109,7 +109,7 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View(knowledge);
             }
 
-            var atualizado = await _knowledgeService.Edit(knowledge, anexosRemover, novosAnexos);
+            var atualizado = await _knowledgeService.Edit(knowledge, attachmentsToRemove, attachmentsToAdd);
 
             if (!atualizado)
             {
@@ -120,6 +120,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Conhecimentos/Desativar
+        [HttpPost]
         public async Task<IActionResult> Deactivate(int id)
         {
             var knowledge = await _knowledgeRepository.FindByIdAsync(id);
@@ -137,6 +138,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Conhecimentos/Ativar
+        [HttpPost]
         public async Task<IActionResult> Active(int id)
         {
             var knowledge = await _knowledgeRepository.FindByIdAsync(id);
@@ -154,6 +156,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Conhecimentos/Delete/{id}
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             var knowledge = await _knowledgeRepository.FindByIdAsync(id);
