@@ -95,7 +95,6 @@ namespace BaseConhecimentoSimpliss.Controllers
 
         // POST : Login/Logout
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             // Encerra a sessão do usuário e remove o cookie de autenticação.

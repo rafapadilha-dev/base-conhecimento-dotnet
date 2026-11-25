@@ -16,11 +16,12 @@ namespace BaseConhecimentoSimpliss.Models
 
         [Required(ErrorMessage = "O campo CPF é obrigatório")]
         [MaxLength(14, ErrorMessage = "Tamanho máximo de 14 caracteres")]
+        [MinLength(14, ErrorMessage = "Tamanho máximo de 14 caracteres")]
         public string Cpf { get; set; } = string.Empty;
 
         [Column("Senha")]
         [Required(ErrorMessage = "O campo Senha é obrigatório")]
-        [MinLength(6, ErrorMessage = "Tamanho mínimo de 5 caracteres")]
+        [MinLength(6, ErrorMessage = "Tamanho mínimo de 6 caracteres")]
         public string Password { get; set; } = string.Empty;
 
         [Column("Ativo")]

@@ -124,7 +124,7 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return NotFound();
             }
 
-            return RedirectToAction("Details", new { id = knowledge.Id });
+            return RedirectToAction("Index");
         }
 
         // POST : Knowledge/Deactivate

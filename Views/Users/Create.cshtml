@@ -16,26 +16,28 @@
 
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
             <form class="flex flex-col space-y-5" asp-controller="Users" asp-action="Create" method="post">
-                @Html.AntiForgeryToken()
-
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Name">Nome</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Name" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Name"
+                           placeholder="Ex.: Maria Silva" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Name"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Cpf">CPF</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Cpf" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Cpf"
+                           placeholder="000.000.000-00" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Cpf"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Password">Senha</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           type="password" asp-for="Password" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           type="password"
+                           asp-for="Password"
+                           placeholder="Digite uma senha" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Password"></span>
                 </div>
 
@@ -44,7 +46,7 @@
                        class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
                         Cancelar
                     </a>
-                    <button class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
+                    <button class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600 cursor-pointer"
                             type="submit">
                         Cadastrar
                     </button>

@@ -1,4 +1,4 @@
-﻿namespace BaseConhecimentoSimpliss.Models
+﻿namespace BaseConhecimentoSimpliss.Models.ViewModel
 {
     public class BusinessErrorViewModel
     {

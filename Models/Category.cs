@@ -11,7 +11,7 @@ namespace BaseConhecimentoSimpliss.Models
         [Column(name: "Nome")]
         [Required(ErrorMessage = "O campo Nome é obrigatório")]
         [MaxLength(45, ErrorMessage = "Tamanho máximo de 45 caracteres")]
-        [MinLength(4, ErrorMessage = "Tamanho mínimo de 4 caracteres")]
+        [MinLength(3, ErrorMessage = "Tamanho mínimo de 4 caracteres")]
         public string Name { get; set; } = string.Empty;
 
         [Column(name: "Descricao")]

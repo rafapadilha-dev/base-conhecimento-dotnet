@@ -1,4 +1,5 @@
 ﻿using BaseConhecimentoSimpliss.Models;
+using BaseConhecimentoSimpliss.Models.ViewModel;
 using BaseConhecimentoSimpliss.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +52,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Categories/Edit
+        [HttpPost]
         public async Task<IActionResult> Edit(Category category)
         {
             if (!ModelState.IsValid)
@@ -64,6 +66,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Categories/Delete/{id}
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             var category = await _categoryRepository.FindByIdAsync(id);

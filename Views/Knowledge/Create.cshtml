@@ -29,45 +29,51 @@
 
                     <div class="flex flex-col space-y-1.5">
                         <label class="text-xs font-medium text-slate-600" asp-for="RelatedSystem">Sistema relacionado</label>
-                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                               asp-for="RelatedSystem" />
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="RelatedSystem"
+                               placeholder="Ex.: Portal do Contribuinte" />
                         <span class="text-xs font-medium text-red-500" asp-validation-for="RelatedSystem"></span>
                     </div>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Title">Título</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Title" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Title"
+                           placeholder="Ex.: Erro ao emitir NFS-e por competência encerrada" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Title"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="ProblemDescription">Descrição do problema</label>
-                    <textarea class="min-h-[100px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                              asp-for="ProblemDescription"></textarea>
+                    <textarea class="min-h-[100px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                              asp-for="ProblemDescription"
+                              placeholder="Descreva o cenário, mensagem de erro ou dúvida relatada..."></textarea>
                     <span class="text-xs font-medium text-red-500" asp-validation-for="ProblemDescription"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Answer">Resposta</label>
-                    <textarea class="min-h-[120px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                              asp-for="Answer"></textarea>
+                    <textarea class="min-h-[120px] rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                              asp-for="Answer"
+                              placeholder="Informe a orientação ou solução definitiva para o atendimento..."></textarea>
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Answer"></span>
                 </div>
 
                 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div class="flex flex-col space-y-1.5">
                         <label class="text-xs font-medium text-slate-600" asp-for="Procedure">Procedimento</label>
-                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                               asp-for="Procedure" />
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="Procedure"
+                               placeholder="Ex.: Reabrir competência e reenviar lote" />
                         <span class="text-xs font-medium text-red-500" asp-validation-for="Procedure"></span>
                     </div>
 
                     <div class="flex flex-col space-y-1.5">
                         <label class="text-xs font-medium text-slate-600" asp-for="Route">Rota</label>
-                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                               asp-for="Route" />
+                        <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                               asp-for="Route"
+                               placeholder="Ex.: Menu > Fiscal > Competências" />
                         <span class="text-xs font-medium text-red-500" asp-validation-for="Route"></span>
                     </div>
                 </div>
@@ -83,12 +89,12 @@
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" for="attachments">Anexos</label>
                     <div class="flex w-full gap-2">
-                        <input class="block w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-blue-500/10 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-blue-500 hover:file:bg-blue-500/20"
+                        <input class="block w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-2 text-sm text-slate-600"
                                type="file"
                                id="attachments"
                                name="attachments"
                                multiple />
-                        <button type="button" onclick="limparInput()" class="cursor-pointer rounded-lg bg-blue-500 px-4 text-sm font-medium text-white transition hover:bg-blue-600">Limpar</button>
+                        <button type="button" onclick="limparInput()" class="cursor-pointer rounded-lg bg-blue-500 px-4 text-sm font-medium text-white transition hover:bg-blue-600 cursor-pointer">Limpar</button>
                     </div>
                 </div>
 
@@ -97,7 +103,7 @@
                        class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
                         Cancelar
                     </a>
-                    <button class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
+                    <button class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600 cursor-pointer"
                             type="submit">
                         Cadastrar
                     </button>

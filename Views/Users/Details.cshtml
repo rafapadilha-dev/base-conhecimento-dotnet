@@ -1,7 +1,7 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
-@model BaseConhecimentoSimpliss.Models.User
+@model BaseConhecimentoSimpliss.Models.ViewModel.EditUserViewModel
 
 @{
     ViewData["Title"] = "Detalhes do Usuário";
@@ -16,34 +16,37 @@
 
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
             <form class="flex flex-col space-y-5" asp-controller="Users" asp-action="Edit" method="post">
-                @Html.AntiForgeryToken()
                 <input type="hidden" asp-for="Id" />
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Name">Nome</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Name" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Name"
+                           placeholder="Ex.: Maria Silva" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Name"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Cpf">CPF</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Cpf" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Cpf"
+                           placeholder="000.000.000-00" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Cpf"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Password">Senha</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           type="password" asp-for="Password" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           type="password"
+                           asp-for="Password"
+                           placeholder="Digite uma nova senha (ou deixe em branco para manter)" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Password"></span>
                 </div>
 
                 @if (TempData["ErrorMessage"] != null)
                 {
                     <div>
-                        @TempData["ErrorMessage"]
+                        <span class="text-xs font-medium text-red-500">@TempData["ErrorMessage"]</span>
                     </div>
                 }
 
@@ -53,38 +56,41 @@
                         Cancelar
                     </a>
 
-                    @if (Model.IsActive)
-                    {
-                        <button type="submit"
-                                formaction="@Url.Action("Desativar", new { id = Model.Id })"
-                                formmethod="post"
-                                class="rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
-                            Desativar
-                        </button>
-                    }
-                    else
-                    {
-                        <button type="submit"
-                                formaction="@Url.Action("Ativar", new { id = Model.Id })"
-                                formmethod="post"
-                                class="rounded-lg bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
-                            Ativar
-                        </button>
-                    }
-
                     <button type="submit"
-                            formaction="@Url.Action("Delete", new { id = Model.Id })"
-                            formmethod="post"
-                            class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
-                        Excluir
-                    </button>
-
-                    <button type="submit"
-                            class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600">
+                            class="rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600 cursor-pointer">
                         Salvar alterações
                     </button>
                 </div>
             </form>
+
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
+                @if (Model.IsActive)
+                {
+                    <form asp-controller="Users" asp-action="Deactivate" asp-route-id="@Model.Id" method="post">
+                        <button type="submit"
+                                class="cursor-pointer rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
+                            Desativar
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-controller="Users" asp-action="Active" asp-route-id="@Model.Id" method="post">
+                        <button type="submit"
+                                class="cursor-pointer rounded-lg bg-green-500 px-4 py-2 text-sm font-medium text-white hover:bg-green-600">
+                            Ativar
+                        </button>
+                    </form>
+                }
+
+                <form asp-controller="Users" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    <button type="submit"
+                            class="cursor-pointer rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
+                        Excluir
+                    </button>
+                </form>
+            </div>
+
         </div>
 
     </div>

@@ -14,20 +14,20 @@
         <form class="flex flex-col space-y-4" asp-action="Index" method="post">
             <div class="flex flex-col space-y-1">
                 <label class="text-xs font-medium text-slate-600" asp-for="Cpf">CPF</label>
-                <input placeholder="000.000.000-00" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:outline-none" 
+                <input placeholder="000.000.000-00" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none"
                        asp-for="Cpf" />
             </div>
 
             <div class="flex flex-col space-y-1">
                 <label class="text-xs font-medium text-slate-600" asp-for="Password">Senha</label>
-                <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:outline-none"
-                       asp-for="Password" 
+                <input placeholder="Digite sua senha" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none"
+                       asp-for="Password"
                        type="password" />
             </div>
 
             <span class="text-xs font-medium text-red-500">@Html.ValidationMessage("error")</span>
 
-            <button class="mt-2 cursor-pointer rounded-lg bg-blue-500 py-2 text-sm font-medium text-white transition hover:bg-blue-600" 
+            <button class="mt-2 cursor-pointer rounded-lg bg-blue-500 py-2 text-sm font-medium text-white transition hover:bg-blue-600"
                     type="submit">
                 Entrar
             </button>

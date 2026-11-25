@@ -16,21 +16,21 @@
 
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
             <form class="flex flex-col space-y-5" asp-controller="Categories" asp-action="Edit" method="post">
-                @Html.AntiForgeryToken()
-
                 <input type="hidden" asp-for="Id" />
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Name">Nome</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Name" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Name"
+                           placeholder="Ex.: NFS-e, Declarações, Cadastro" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Name"></span>
                 </div>
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Description">Descrição</label>
-                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                           asp-for="Description" />
+                    <input class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                           asp-for="Description"
+                           placeholder="Ex.: Dúvidas e procedimentos sobre emissão e cancelamento" />
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Description"></span>
                 </div>
 
@@ -39,18 +39,21 @@
                        class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
                         Cancelar
                     </a>
-                    <button type="submit"
-                            formaction="@Url.Action("Delete", new { id = Model.Id })"
-                            formmethod="post"
-                            class="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
-                        Excluir
-                    </button>
                     <button class="cursor-pointer rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
                             type="submit">
                         Editar
                     </button>
                 </div>
             </form>
+
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
+                <form asp-controller="Categories" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+                    <button type="submit"
+                            class="cursor-pointer rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600">
+                        Excluir
+                    </button>
+                </form>
+            </div>
         </div>
 
     </div>

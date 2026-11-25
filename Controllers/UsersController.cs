@@ -1,4 +1,5 @@
 ﻿using BaseConhecimentoSimpliss.Models;
+using BaseConhecimentoSimpliss.Models.ViewModel;
 using BaseConhecimentoSimpliss.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -27,7 +28,21 @@ namespace BaseConhecimentoSimpliss.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var user = await _userRepository.FindByIdAsync(id);
-            return View(user);
+
+            if (user == null)
+            {
+                return NotFound();
+            }
+
+            var model = new EditUserViewModel
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Cpf = user.Cpf,
+                IsActive = user.IsActive
+            };
+
+            return View(model);
         }
 
         // GET : Users/Create
@@ -51,31 +66,59 @@ namespace BaseConhecimentoSimpliss.Controllers
 
             user.Password = hasher.HashPassword(user, user.Password);
 
-            await _userRepository.AddAsync(user);
+            try
+            {
+                await _userRepository.AddAsync(user);
 
-            return RedirectToAction("Index");
+                return RedirectToAction("Index");
+            }
+            catch (DbUpdateException)
+            {
+                var businessError = new BusinessErrorViewModel
+                {
+                    Title = "Operação não permitida",
+                    Message = "Já existe usuário com este CPF cadastrado",
+                    ReturnUrl = Url.Action("Index", "Users")
+                };
+
+                return View("BusinessError", businessError);
+            }
         }
 
         // POST : Users/Edit
-        public async Task<IActionResult> Edit(User user)
+        [HttpPost]
+        public async Task<IActionResult> Edit(EditUserViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                return View("Details", user);
+                return View("Details", model);
             }
 
-            user.Cpf = user.Cpf.Replace(".", "").Replace("-", "");
+            var userDb = await _userRepository.FindByIdAsync(model.Id);
 
-            var hasher = new PasswordHasher<User>();
-            user.Password = hasher.HashPassword(user, user.Password);
+            if (userDb == null)
+            {
+                return NotFound();
+            }
 
-            await _userRepository.Edit(user);
+            userDb.Name = model.Name;
+            userDb.Cpf = model.Cpf.Replace(".", "").Replace("-", "");
+            userDb.IsActive = model.IsActive;
+
+            if (!string.IsNullOrWhiteSpace(model.Password))
+            {
+                var hasher = new PasswordHasher<User>();
+                userDb.Password = hasher.HashPassword(userDb, model.Password);
+            }
+
+            await _userRepository.Edit(userDb);
 
             return RedirectToAction("Index");
         }
 
         // POST : Users/Desativar
-        public async Task<IActionResult> Desativar(int id)
+        [HttpPost]
+        public async Task<IActionResult> Deactivate(int id)
         {
             var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -105,7 +148,8 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Users/Ativar
-        public async Task<IActionResult> Ativar(int id)
+        [HttpPost]
+        public async Task<IActionResult> Active(int id)
         {
             var user = await _userRepository.FindByIdAsync(id);
 
@@ -122,6 +166,7 @@ namespace BaseConhecimentoSimpliss.Controllers
         }
 
         // POST : Users/Delete/{id}
+        [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
             var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
