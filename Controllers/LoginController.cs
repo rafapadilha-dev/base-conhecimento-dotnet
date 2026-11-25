@@ -55,6 +55,13 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View();
             }
 
+            // Impedir o login de usuários que estão inativados.
+            if (!user.IsActive)
+            {
+                ModelState.AddModelError("error", "CPF ou Senha inválidos!");
+                return View();
+            }
+
             // Realizar a comparação da senha com o hash armazenado.
             var hasher = new PasswordHasher<User>();
             var resultado = hasher.VerifyHashedPassword(user, user.Password, password);
