@@ -40,6 +40,13 @@
                     <span class="text-xs font-medium text-red-500" asp-validation-for="Password"></span>
                 </div>
 
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div>
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+
                 <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                     <a asp-action="Index"
                        class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">

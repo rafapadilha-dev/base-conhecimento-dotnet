@@ -3,6 +3,7 @@ using BaseConhecimentoSimpliss.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace BaseConhecimentoSimpliss.Controllers
 {
@@ -76,6 +77,19 @@ namespace BaseConhecimentoSimpliss.Controllers
         // POST : Users/Desativar
         public async Task<IActionResult> Desativar(int id)
         {
+            var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(idClaim, out var LoggedUserId))
+            {
+                return Unauthorized();
+            }
+
+            if (id == LoggedUserId)
+            {
+                TempData["ErrorMessage"] = "Não é possível desativar o usuário que está logado";
+                return RedirectToAction("Details", new { id });
+            }
+
             var user = await _userRepository.FindByIdAsync(id);
 
             if (user == null)
@@ -110,6 +124,19 @@ namespace BaseConhecimentoSimpliss.Controllers
         // POST : Users/Delete/{id}
         public async Task<IActionResult> Delete(int id)
         {
+            var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(idClaim, out var LoggedUserId))
+            {
+                return Unauthorized();
+            }
+
+            if (id == LoggedUserId)
+            {
+                TempData["ErrorMessage"] = "Não é possível excluir o usuário que está logado";
+                return RedirectToAction("Details", new { id });
+            }
+
             var user = await _userRepository.FindByIdAsync(id);
 
             if (user == null)
