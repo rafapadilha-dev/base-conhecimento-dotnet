@@ -16,7 +16,7 @@ namespace BaseConhecimentoSimpliss.Repositories
 
         public async Task<List<Knowledge>> FindAllAsync(string field = "Todos", string status = "Todos", string? term = null)
         {
-            var query = _context.Knowledge.Include(c => c.Category).AsQueryable();
+            var query = _context.Knowledge.Include(c => c.Category).Include(c => c.User).AsQueryable();
 
             if (status == "Inativos")
             {

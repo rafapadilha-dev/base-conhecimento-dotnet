@@ -67,9 +67,8 @@
                     <article class="group flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 shadow-2xs">
                         
                         <div>
-                            <!-- Topo do card: ID + Status -->
                             <div class="mb-3 flex items-center justify-between gap-2">
-                                <span class="text-xs font-medium text-slate-400">#@item.Id</span>
+                                <span class="text-xs font-medium text-slate-400">#@item.Id</span> <span class="text-xs font-medium text-slate-400">@item.User?.Name</span>
 
                                 @if (item.IsActive)
                                 {
