@@ -1,6 +1,8 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+@model IEnumerable<BaseConhecimentoSimpliss.Models.Knowledge>
+
 @{
     ViewData["Title"] = "Lista de Conhecimentos";
 
@@ -9,107 +11,137 @@
 }
 
 <div class="min-h-screen w-full">
-    <div class="mx-auto">
+    <div class="mx-auto max-w-7xl">
 
-        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h1 class="text-xl font-medium text-slate-800">Lista de Conhecimentos</h1>
+        <!-- Cabeçalho da página -->
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-semibold tracking-tight text-slate-900">Lista de Conhecimentos</h1>
+            </div>
             <a asp-action="Create"
-               class="inline-flex items-center justify-center rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-600">
-                Cadastrar Conhecimento
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700">
+                <span>+</span>
+                <span>Cadastrar Conhecimento</span>
             </a>
         </div>
 
-        <form asp-controller="Knowledge" asp-action="Index" method="get">
-            <div class="mb-4">
-                <select name="field" value="@ViewBag.Field" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
-                    <option value="Todos" selected="@(selectedField == "Todos")">Todos</option>
+        <!-- Barra de pesquisa e filtros -->
+        <form asp-controller="Knowledge" asp-action="Index" method="get"
+              class="mb-6 rounded-xl border border-slate-200/80 bg-white p-4 shadow-2xs">
+            <div class="flex items-center gap-3">
+                <select name="field"
+                        class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
+                    <option value="Todos" selected="@(selectedField == "Todos")">Todos os campos</option>
                     <option value="Titulo" selected="@(selectedField == "Titulo")">Título</option>
                     <option value="PalavrasChave" selected="@(selectedField == "PalavrasChave")">Palavras-Chave</option>
                     <option value="Categoria" selected="@(selectedField == "Categoria")">Categoria</option>
                     <option value="Sistema" selected="@(selectedField == "Sistema")">Sistema</option>
                 </select>
-                <select name="status" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900">
+
+                <select name="status"
+                        class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none">
                     <option value="Ativos" selected="@(selectedStatus == "Ativos")">Ativos</option>
                     <option value="Inativos" selected="@(selectedStatus == "Inativos")">Inativos</option>
-                    <option value="Todos" selected="@(selectedStatus == "Todos")">Todos</option>
+                    <option value="Todos" selected="@(selectedStatus == "Todos")">Todos os status</option>
                 </select>
-                <input name="term" value="@ViewBag.Term" class="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none" />
-                <button class="cursor-pointer rounded-lg bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-600"
-                        type="submit">
+
+                <input type="text"
+                       name="term"
+                       value="@ViewBag.Term"
+                       placeholder="Digite um termo para buscar..."
+                       class="flex-1 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none" />
+
+                <button type="submit"
+                        class="cursor-pointer rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-blue-700">
                     Pesquisar
                 </button>
             </div>
         </form>
 
-        <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-            <div class="overflow-x-auto">
-                <table class="w-full border-collapse text-left text-sm">
-                    <thead class="border-b border-slate-200 bg-slate-50/75 text-xs font-medium tracking-wider text-slate-500 uppercase">
-                        <tr>
-                            <th class="px-6 py-3.5">Id</th>
-                            <th class="px-6 py-3.5">Título</th>
-                            <th class="px-6 py-3.5">Sistema Relacionado</th>
-                            <th class="px-6 py-3.5">Categoria</th>
-                            <th class="px-6 py-3.5">Palavras-Chave</th>
-                            <th class="px-6 py-3.5">Data de Criação</th>
-                            <th class="px-6 py-3.5">Status</th>
-                            <th class="px-6 py-3.5">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-slate-700">
-                        @foreach (var item in Model)
-                        {
-                            <tr class="transition hover:bg-slate-50/80">
-                                <td class="px-6 py-4 font-medium whitespace-nowrap text-slate-900">
-                                    @item.Id
-                                </td>
-                                <td class="px-6 py-4 font-medium text-slate-800">
-                                    @item.Title
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
-                                        @item.RelatedSystem
+        <!-- Grid de Cards -->
+        @if (Model != null && Model.Any())
+        {
+            <div class="grid grid-cols-3 gap-5">
+                @foreach (var item in Model)
+                {
+                    <article class="group flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 shadow-2xs">
+                        
+                        <div>
+                            <!-- Topo do card: ID + Status -->
+                            <div class="mb-3 flex items-center justify-between gap-2">
+                                <span class="text-xs font-medium text-slate-400">#@item.Id</span>
+
+                                @if (item.IsActive)
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-emerald-600/20 ring-inset">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        Ativo
                                     </span>
-                                </td>
-                                <td class="px-6 py-4 text-slate-500">
-                                    @item.Category.Name
-                                </td>
-                                <td class="px-6 py-4 text-slate-500">
-                                    @item.KeyWords
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-slate-500">
-                                    @item.RegistrationDate.ToString("dd/MM/yyyy")
-                                </td>
-
-                                @if (@item.IsActive)
-                                {
-                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
-                                        <span class="p-2 text-green-500">Ativo</span>
-                                    </td>
-                                } else
-                                {
-                                    <td class="px-6 py-4 whitespace-nowrap text-slate-500">
-                                        <span class="p-2 text-red-500">Inativo</span>
-                                    </td>
                                 }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-rose-600/20 ring-inset">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                                        Inativo
+                                    </span>
+                                }
+                            </div>
 
-                                <td class="flex gap-4 px-6 py-4 text-right whitespace-nowrap">
-                                    <a asp-action="Details"
-                                       asp-route-id="@item.Id"
-                                       class="font-medium text-blue-500 hover:text-blue-700">
-                                        Detalhes
-                                    </a>
-                                    <a asp-action="Read"
-                                       asp-route-id="@item.Id"
-                                       class="font-medium text-blue-500 hover:text-blue-700">
-                                        Visualizar
-                                    </a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+                            <!-- Título -->
+                            <h2 class="mb-3 line-clamp-2 text-base font-semibold text-slate-900 transition-colors">
+                                @item.Title
+                            </h2>
+
+                            <!-- Sistema e Categoria -->
+                            <div class="mb-4 flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                                    @item.RelatedSystem
+                                </span>
+                                <span class="inline-flex items-center rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                                    @item.Category?.Name
+                                </span>
+                            </div>
+
+                            <!-- Palavras-chave -->
+                            @if (!string.IsNullOrWhiteSpace(item.KeyWords))
+                            {
+                                <p class="mb-4 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                                    <span class="font-medium text-slate-600">Palavras-chave:</span> @item.KeyWords
+                                </p>
+                            }
+                        </div>
+
+                        <!-- Rodapé do card: Data + Ações -->
+                        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 text-xs">
+                            <span class="text-slate-400">
+                                Criado em @item.RegistrationDate.ToString("dd/MM/yyyy")
+                            </span>
+
+                            <div class="flex items-center gap-3">
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="font-medium text-slate-600 transition-colors hover:text-slate-900">
+                                    Detalhes
+                                </a>
+                                <a asp-action="Read"
+                                   asp-route-id="@item.Id"
+                                   class="font-medium text-blue-600 transition-colors hover:text-blue-800">
+                                    Visualizar →
+                                </a>
+                            </div>
+                        </div>
+
+                    </article>
+                }
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+                <p class="text-sm font-medium text-slate-700">Nenhum conhecimento encontrado</p>
+                <p class="mt-1 text-xs text-slate-500">Tente ajustar os filtros ou cadastrar um novo item.</p>
+            </div>
+        }
+
     </div>
 </div>
