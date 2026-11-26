@@ -60,6 +60,7 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View("Create", user);
             }
 
+            user.Name = user.Name.Trim();
             user.Cpf = user.Cpf.Replace(".", "").Replace("-", "");
 
             var hasher = new PasswordHasher<User>();
@@ -89,6 +90,8 @@ namespace BaseConhecimentoSimpliss.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(EditUserViewModel model)
         {
+            model.Name = model.Name.Trim();
+
             if (!ModelState.IsValid)
             {
                 return View("Details", model);
@@ -111,9 +114,23 @@ namespace BaseConhecimentoSimpliss.Controllers
                 userDb.Password = hasher.HashPassword(userDb, model.Password);
             }
 
-            await _userRepository.Edit(userDb);
+            try
+            {
+                await _userRepository.Edit(userDb);
 
-            return RedirectToAction("Index");
+                return RedirectToAction("Index");
+            }
+            catch (DbUpdateException)
+            {
+                var businessError = new BusinessErrorViewModel
+                {
+                    Title = "Operação não permitida",
+                    Message = "Já existe usuário com este CPF cadastrado",
+                    ReturnUrl = Url.Action("Index", "Users")
+                };
+
+                return View("BusinessError", businessError);
+            }
         }
 
         // POST : Users/Desativar

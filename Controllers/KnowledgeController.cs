@@ -1,4 +1,5 @@
 ﻿using BaseConhecimentoSimpliss.Models;
+using BaseConhecimentoSimpliss.Models.ViewModel;
 using BaseConhecimentoSimpliss.Repositories.Interfaces;
 using BaseConhecimentoSimpliss.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +13,8 @@ namespace BaseConhecimentoSimpliss.Controllers
         private readonly ICategoryRepository _categoryRepository;
         private readonly IKnowledgeRepository _knowledgeRepository;
         private readonly IKnowledgeService _knowledgeService;
+
+        private const long MaxTotalRequestBytes = 25L * 1024 * 1024;
 
         public KnowledgeController(ICategoryRepository categoryRepository,
             IKnowledgeRepository knowledgeRepository, IKnowledgeService knowledgeService)
@@ -79,11 +82,13 @@ namespace BaseConhecimentoSimpliss.Controllers
 
         // POST : Knowledge/Create
         [HttpPost]
+        [RequestSizeLimit(MaxTotalRequestBytes)]
+        [RequestFormLimits(MultipartBodyLengthLimit = MaxTotalRequestBytes)]
         public async Task<IActionResult> Create(Knowledge knowledge, List<IFormFile>? attachments)
         {
             if (!ModelState.IsValid)
             {
-                await LoadCategoriesAsync();
+                await LoadCategoriesAsync(knowledge.IdCategory);
                 return View(knowledge);
             }
 
@@ -94,15 +99,36 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return Challenge();
             }
 
-            await _knowledgeService.Add(knowledge, idResponsavel, attachments);
-
-            return RedirectToAction("Index");
+            try
+            {
+                await _knowledgeService.Add(knowledge, idResponsavel, attachments);
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BusinessError(
+                    "Limite de anexos excedido",
+                    ex.Message,
+                    Url.Action("Create", "Knowledge")
+                );
+            }
         }
 
         // POST : Knowledge/Edit
         [HttpPost]
+        [RequestSizeLimit(MaxTotalRequestBytes)]
+        [RequestFormLimits(MultipartBodyLengthLimit = MaxTotalRequestBytes)]
         public async Task<IActionResult> Edit(Knowledge knowledge, List<IFormFile>? attachmentsToAdd, List<int>? attachmentsIdToRemove)
         {
+            if (knowledge is null)
+            {
+                return BusinessError(
+                    "Requisição inválida ou muito grande",
+                    "Não foi possível processar os dados enviados. Verifique o tamanho dos anexos e tente novamente.",
+                    Url.Action("Index", "Knowledge")
+                );
+            }
+
             var userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (int.TryParse(userIdClaim, out var userId))
@@ -117,14 +143,25 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View("Details", knowledge);
             }
 
-            var atualizado = await _knowledgeService.Edit(knowledge, attachmentsToAdd, attachmentsIdToRemove);
-
-            if (!atualizado)
+            try
             {
-                return NotFound();
-            }
+                var updated = await _knowledgeService.Edit(knowledge, attachmentsToAdd, attachmentsIdToRemove);
 
-            return RedirectToAction("Index");
+                if (!updated)
+                {
+                    return NotFound();
+                }
+
+                return RedirectToAction("Index");
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BusinessError(
+                    "Limite de anexos excedido",
+                    ex.Message,
+                    Url.Action("Details", "Knowledge", new { id = knowledge.Id })
+                );
+            }
         }
 
         // POST : Knowledge/Deactivate
@@ -179,6 +216,17 @@ namespace BaseConhecimentoSimpliss.Controllers
             return RedirectToAction("Index");
         }
 
+        private IActionResult BusinessError(string title, string message, string? returnUrl = null)
+        {
+            var model = new BusinessErrorViewModel
+            {
+                Title = title,
+                Message = message,
+                ReturnUrl = returnUrl ?? Url.Action("Index", "Knowledge")
+            };
+
+            return View("BusinessError", model);
+        }
 
         private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {

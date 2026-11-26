@@ -46,9 +46,26 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View(category);
             }
 
-            await _categoryRepository.AddAsync(category);
+            category.Name = category.Name.Trim();
+            category.Description = category.Description?.Trim();
 
-            return RedirectToAction("Index");
+            try
+            {
+                await _categoryRepository.AddAsync(category);
+
+                return RedirectToAction("Index");
+            }
+            catch (DbUpdateException)
+            {
+                var businessError = new BusinessErrorViewModel
+                {
+                    Title = "Operação não permitida",
+                    Message = "Já existe está categoria cadastrada",
+                    ReturnUrl = Url.Action("Index", "Categories")
+                };
+
+                return View("BusinessError", businessError);
+            }
         }
 
         // POST : Categories/Edit
@@ -60,9 +77,26 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return View("Details", category);
             }
 
-            await _categoryRepository.Edit(category);
+            category.Name = category.Name.Trim();
+            category.Description = category.Description?.Trim();
 
-            return RedirectToAction("Index");
+            try
+            {
+                await _categoryRepository.Edit(category);
+
+                return RedirectToAction("Index");
+            }
+            catch (DbUpdateException)
+            {
+                var businessError = new BusinessErrorViewModel
+                {
+                    Title = "Operação não permitida",
+                    Message = "Já existe está categoria cadastrada",
+                    ReturnUrl = Url.Action("Index", "Categories")
+                };
+
+                return View("BusinessError", businessError);
+            }
         }
 
         // POST : Categories/Delete/{id}
