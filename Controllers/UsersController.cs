@@ -90,10 +90,16 @@ namespace BaseConhecimentoSimpliss.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(EditUserViewModel model)
         {
-            model.Name = model.Name.Trim();
-
             if (!ModelState.IsValid)
             {
+                return View("Details", model);
+            }
+
+            var cpfLimpo = model.Cpf.Trim().Replace(".", "").Replace("-", "");
+
+            if (cpfLimpo.Length != 11 || !cpfLimpo.All(char.IsDigit))
+            {
+                ModelState.AddModelError("Cpf", "Informe um CPF válido com 11 dígitos numéricos.");
                 return View("Details", model);
             }
 
@@ -104,9 +110,8 @@ namespace BaseConhecimentoSimpliss.Controllers
                 return NotFound();
             }
 
-            userDb.Name = model.Name;
-            userDb.Cpf = model.Cpf.Replace(".", "").Replace("-", "");
-            userDb.IsActive = model.IsActive;
+            userDb.Name = model.Name.Trim();
+            userDb.Cpf = cpfLimpo;
 
             if (!string.IsNullOrWhiteSpace(model.Password))
             {

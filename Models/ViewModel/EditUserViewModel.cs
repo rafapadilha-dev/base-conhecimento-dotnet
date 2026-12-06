@@ -13,6 +13,7 @@ namespace BaseConhecimentoSimpliss.Models.ViewModel
 
         [Required(ErrorMessage = "O campo CPF é obrigatório")]
         [MaxLength(14, ErrorMessage = "Tamanho máximo de 14 caracteres")]
+        [MinLength(14, ErrorMessage = "Tamanho mínimo de 14 caracteres")]
         public string Cpf { get; set; } = string.Empty;
 
         [MinLength(6, ErrorMessage = "Tamanho mínimo de 6 caracteres")]

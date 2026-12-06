@@ -17,6 +17,7 @@
         <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
             <form class="flex flex-col space-y-5" asp-controller="Users" asp-action="Edit" method="post">
                 <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="IsActive" />
 
                 <div class="flex flex-col space-y-1.5">
                     <label class="text-xs font-medium text-slate-600" asp-for="Name">Nome</label>
